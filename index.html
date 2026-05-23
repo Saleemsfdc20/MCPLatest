@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is MCP? | The Model Context Protocol Explained Simply</title>
+    <meta name="description" content="An interactive, cinematic journey explaining the Model Context Protocol (MCP) - the missing bridge between AI and the real world. Simple, visual, and highly-animated.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Local Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="loader" class="loader-container">
+        <canvas id="loader-canvas"></canvas>
+        <div class="loader-content">
+            <div class="loader-logo">
+                <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="42" stroke="url(#logo-grad-loading)" stroke-width="4" stroke-dasharray="260" stroke-dashoffset="260" class="logo-circle-load"/>
+                    <path d="M30 50 H70" stroke="#00f5d4" stroke-width="6" stroke-linecap="round" class="logo-line-load"/>
+                    <circle cx="30" cy="50" r="8" fill="#9d4edd" class="logo-node-load"/>
+                    <circle cx="70" cy="50" r="8" fill="#3a86ff" class="logo-node-load"/>
+                    <defs>
+                        <linearGradient id="logo-grad-loading" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#9d4edd"/>
+                            <stop offset="100%" stop-color="#00f5d4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="loader-text">Initializing MCP Experience...</div>
+            <div class="loader-bar-bg">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Canvas for Interactive Particle Network -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="40" stroke="url(#logo-grad)" stroke-width="6" stroke-dasharray="10 5"/>
+                    <path d="M30 50 L70 50" stroke="url(#logo-grad)" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="30" cy="50" r="10" fill="#9d4edd"/>
+                    <circle cx="70" cy="50" r="10" fill="#00f5d4"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#9d4edd"/>
+                            <stop offset="100%" stop-color="#00f5d4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">MCP<span class="highlight">Explain</span></span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#problem" class="nav-link">The Issue</a>
+                <a href="#magic" class="nav-link">Meet MCP</a>
+                <a href="#how-it-works" class="nav-link">How it Works</a>
+                <a href="#roadmap" class="nav-link">Roadmap</a>
+            </nav>
+            <a href="#roadmap" class="nav-cta">Start Learning</a>
+        </div>
+    </header>
+
+    <!-- Scroll Container (for Lenis smooth scrolling) -->
+    <main id="scroll-content">
+        
+        <!-- SECTION 1: HERO -->
+        <section id="hero" class="hero-section">
+            <div class="glow-sphere sphere-1"></div>
+            <div class="glow-sphere sphere-2"></div>
+            <div class="container hero-container">
+                <div class="badge-container">
+                    <span class="badge">Model Context Protocol</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="word">What</span> <span class="word">is</span> <span class="word highlight-purple">MCP?</span>
+                </h1>
+                <h2 class="hero-subheading">The missing bridge between AI and the real world.</h2>
+                <p class="hero-subtitle">Think of MCP as the language that helps AI talk directly to tools, systems, and live data.</p>
+                <div class="hero-actions">
+                    <a href="#problem" class="btn btn-primary scroll-trigger-btn">
+                        🚀 Start the Journey
+                        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll to Reveal</span>
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE PROBLEM (WITHOUT MCP) -->
+        <section id="problem" class="problem-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag error-tag">The Barrier</span>
+                    <h2 class="section-title">The Problem: AI Without MCP</h2>
+                    <p class="section-desc">Without a standard protocol, today's AI is trapped in an isolated sensory chamber.</p>
+                </div>
+
+                <div class="problem-grid">
+                    <!-- Left Side: Isolated AI -->
+                    <div class="problem-card glass-panel" id="isolated-ai-card">
+                        <div class="panel-header">
+                            <span class="dot red"></span>
+                            <span class="panel-title">Isolated LLM Instance</span>
+                        </div>
+                        <div class="animation-viewport">
+                            <div class="ai-box-container">
+                                <!-- The Hexagonal Cage SVG -->
+                                <svg class="hex-cage" viewBox="0 0 200 200" width="180" height="180">
+                                    <polygon points="100,10 180,55 180,145 100,190 20,145 20,55" fill="none" stroke="rgba(239, 68, 68, 0.4)" stroke-width="2"/>
+                                    <polygon points="100,20 170,60 170,140 100,180 30,140 30,60" fill="none" stroke="rgba(239, 68, 68, 0.2)" stroke-width="1" stroke-dasharray="5 5"/>
+                                    <!-- Trapped Robot SVG in center -->
+                                    <g id="trapped-robot" transform="translate(65, 65)">
+                                        <rect x="15" y="25" width="40" height="35" rx="8" fill="rgba(239, 68, 68, 0.15)" stroke="#ef4444" stroke-width="2"/>
+                                        <circle cx="27" cy="40" r="3" fill="#ef4444"/>
+                                        <circle cx="43" cy="40" r="3" fill="#ef4444"/>
+                                        <path d="M30 50 Q35 55 40 50" stroke="#ef4444" stroke-width="2" fill="none"/>
+                                        <rect x="25" y="15" width="20" height="10" rx="3" fill="none" stroke="#ef4444" stroke-width="2"/>
+                                        <line x1="35" y1="15" x2="35" y2="5" stroke="#ef4444" stroke-width="2"/>
+                                        <circle cx="35" cy="5" r="3" fill="#ef4444"/>
+                                    </g>
+                                </svg>
+                                
+                                <!-- Floating Chat Bubbles -->
+                                <div class="chat-bubble user-bubble bubble-1">"Check my Salesforce lead."</div>
+                                <div class="chat-bubble ai-bubble bubble-2">"I can't access external systems."</div>
+                                <div class="chat-bubble user-bubble bubble-3">"Send a Gmail alert."</div>
+                                <div class="chat-bubble ai-bubble bubble-4">"I don't know how to do that."</div>
+                            </div>
+                        </div>
+                        <div class="problem-text">
+                            <h3>Disconnected & Blind</h3>
+                            <p>AI models only know what they were trained on or what you type. They cannot see live metrics, run terminal processes, or touch APIs.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Frustrated User & Fragmented Integrations -->
+                    <div class="problem-card glass-panel" id="frustrated-user-card">
+                        <div class="panel-header">
+                            <span class="dot yellow"></span>
+                            <span class="panel-title">Custom Integration Hell</span>
+                        </div>
+                        <div class="animation-viewport">
+                            <div class="integration-mess">
+                                <div class="icon-node center-user">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e0e1dd" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                </div>
+                                <div class="broken-cables">
+                                    <!-- Broken cables will be animated in style.css/app.js -->
+                                    <svg width="100%" height="150" viewBox="0 0 300 150">
+                                        <path d="M50 75 Q110 30 130 65" stroke="#f77f00" stroke-width="2" fill="none" stroke-dasharray="4 4" class="cable"/>
+                                        <path d="M250 75 Q190 120 170 85" stroke="#ef4444" stroke-width="2" fill="none" stroke-dasharray="4 4" class="cable"/>
+                                        <circle cx="130" cy="65" r="4" fill="#f77f00"/>
+                                        <circle cx="170" cy="85" r="4" fill="#ef4444"/>
+                                        <text x="110" y="50" fill="#f77f00" font-size="10" font-family="monospace">Error 401</text>
+                                        <text x="160" y="110" fill="#ef4444" font-size="10" font-family="monospace">Timeout</text>
+                                    </svg>
+                                </div>
+                                <div class="app-icon-badge badge-salesforce">Salesforce</div>
+                                <div class="app-icon-badge badge-gmail">Gmail</div>
+                                <div class="app-icon-badge badge-terminal">API</div>
+                            </div>
+                        </div>
+                        <div class="problem-text">
+                            <h3>Fragile Custom Glue</h3>
+                            <p>To connect AI to systems, developers build custom API integrations for each model. Switch the model, and the integration breaks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ENTER MCP (THE MAGIC MOMENT) -->
+        <section id="magic" class="magic-section">
+            <div class="glow-sphere sphere-3"></div>
+            <div class="container">
+                <div class="magic-header">
+                    <span class="magic-reveal-badge">The Revelation</span>
+                    <h2 class="magic-title">Meet MCP</h2>
+                    <p class="magic-subtitle">Model Context Protocol — the universal, open standard that transforms AI from isolated software into a secure tool-using agent.</p>
+                </div>
+
+                <!-- Dynamic Connection Flow -->
+                <div class="magic-flow-container glass-panel">
+                    <div class="connection-viz">
+                        <!-- Connecting Systems visualizer -->
+                        <div class="flow-side text-right">
+                            <div class="actor-card user-actor">
+                                <div class="actor-icon bg-blue">👤</div>
+                                <div class="actor-info">
+                                    <h4>User Prompt</h4>
+                                    <p>"Review sales reports"</p>
+                                </div>
+                            </div>
+                            <div class="actor-card ai-actor mt-4">
+                                <div class="actor-icon bg-purple">🧠</div>
+                                <div class="actor-info">
+                                    <h4>AI Model</h4>
+                                    <p>Thinks & Plans</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Central Bridge -->
+                        <div class="flow-center">
+                            <div class="mcp-core-node">
+                                <div class="pulse-ring"></div>
+                                <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="35" stroke="url(#mcp-glow)" stroke-width="4"/>
+                                    <path d="M35 50 H65" stroke="#00f5d4" stroke-width="8" stroke-linecap="round"/>
+                                    <circle cx="35" cy="50" r="10" fill="#9d4edd"/>
+                                    <circle cx="65" cy="50" r="10" fill="#00f5d4"/>
+                                    <defs>
+                                        <linearGradient id="mcp-glow" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#9d4edd"/>
+                                            <stop offset="100%" stop-color="#00f5d4"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <span class="node-label">MCP BRIDGE</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Connected World -->
+                        <div class="flow-side text-left">
+                            <div class="connected-grid">
+                                <div class="system-node" data-system="salesforce">
+                                    <span class="system-icon">💼</span>
+                                    <span>Salesforce</span>
+                                </div>
+                                <div class="system-node" data-system="gmail">
+                                    <span class="system-icon">📧</span>
+                                    <span>Gmail</span>
+                                </div>
+                                <div class="system-node" data-system="database">
+                                    <span class="system-icon">🗄️</span>
+                                    <span>Database</span>
+                                </div>
+                                <div class="system-node" data-system="calendar">
+                                    <span class="system-icon">📅</span>
+                                    <span>Calendar</span>
+                                </div>
+                                <div class="system-node" data-system="slack">
+                                    <span class="system-icon">💬</span>
+                                    <span>Slack</span>
+                                </div>
+                                <div class="system-node" data-system="files">
+                                    <span class="system-icon">📂</span>
+                                    <span>Documents</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Canvas overlay for flowing particles between elements -->
+                        <canvas id="flow-particles-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: HOW MCP WORKS (INTERACTIVE PINNED ANIMATION) -->
+        <section id="how-it-works" class="how-works-section">
+            <div class="container">
+                <h2 class="section-title text-center mb-5">How MCP Actually Works</h2>
+                
+                <div class="works-split-container">
+                    <!-- Left: Interactive Flow Graphic (Pinned) -->
+                    <div class="works-visual-column">
+                        <div class="interactive-diagram glass-panel">
+                            <div class="diagram-canvas-container">
+                                <svg width="100%" height="100%" viewBox="0 0 400 400" id="flow-svg">
+                                    <!-- User Node -->
+                                    <g id="node-user" class="node-group" transform="translate(200, 60)">
+                                        <circle r="30" fill="rgba(58, 134, 255, 0.15)" stroke="#3a86ff" stroke-width="2"/>
+                                        <text y="5" font-size="20" text-anchor="middle" fill="#ffffff">👤</text>
+                                        <text y="48" font-size="12" text-anchor="middle" fill="#94a3b8" font-weight="600">User</text>
+                                    </g>
+                                    
+                                    <!-- AI Model Node -->
+                                    <g id="node-ai" class="node-group" transform="translate(100, 200)">
+                                        <circle r="35" fill="rgba(157, 78, 221, 0.15)" stroke="#9d4edd" stroke-width="2"/>
+                                        <text y="5" font-size="22" text-anchor="middle" fill="#ffffff">🤖</text>
+                                        <text y="53" font-size="12" text-anchor="middle" fill="#94a3b8" font-weight="600">AI Model</text>
+                                    </g>
+                                    
+                                    <!-- MCP Bridge Node -->
+                                    <g id="node-mcp" class="node-group" transform="translate(200, 310)">
+                                        <circle r="32" fill="rgba(0, 245, 212, 0.15)" stroke="#00f5d4" stroke-width="2"/>
+                                        <text y="5" font-size="18" text-anchor="middle" fill="#ffffff">⚙️</text>
+                                        <text y="50" font-size="12" text-anchor="middle" fill="#94a3b8" font-weight="600">MCP Client</text>
+                                    </g>
+                                    
+                                    <!-- Salesforce / API Node -->
+                                    <g id="node-server" class="node-group" transform="translate(300, 200)">
+                                        <circle r="35" fill="rgba(255, 0, 127, 0.15)" stroke="#ff007f" stroke-width="2"/>
+                                        <text y="5" font-size="20" text-anchor="middle" fill="#ffffff">☁️</text>
+                                        <text y="53" font-size="12" text-anchor="middle" fill="#94a3b8" font-weight="600">MCP Server</text>
+                                    </g>
+
+                                    <!-- Connections (Lines) -->
+                                    <path id="path-user-to-ai" d="M185 85 L120 170" stroke="rgba(255,255,255,0.15)" stroke-width="3" fill="none"/>
+                                    <path id="path-ai-to-mcp" d="M125 230 L175 285" stroke="rgba(255,255,255,0.15)" stroke-width="3" fill="none"/>
+                                    <path id="path-mcp-to-server" d="M225 285 L275 230" stroke="rgba(255,255,255,0.15)" stroke-width="3" fill="none"/>
+                                    <path id="path-server-to-mcp" d="M275 230 L225 285" stroke="rgba(255,255,255,0.05)" stroke-width="3" fill="none"/>
+                                    <path id="path-mcp-to-ai" d="M175 285 L125 230" stroke="rgba(255,255,255,0.05)" stroke-width="3" fill="none"/>
+                                    <path id="path-ai-to-user" d="M120 170 L185 85" stroke="rgba(255,255,255,0.05)" stroke-width="3" fill="none"/>
+
+                                    <!-- Animated flowing sparks (circles overlayed) -->
+                                    <circle id="spark" r="5" fill="#3a86ff" opacity="0"/>
+                                </svg>
+                            </div>
+                            <div class="diagram-live-output">
+                                <span class="output-label">PROCESS LOG</span>
+                                <div class="output-console">> Awaiting input...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Scrolling Explanations -->
+                    <div class="works-scroll-column">
+                        <!-- Step 1 -->
+                        <div class="step-card glass-panel" data-step="1">
+                            <div class="step-num">01</div>
+                            <h3>Understand Request</h3>
+                            <p class="step-lead">AI understands intent.</p>
+                            <p>You ask the AI: <em>"Check my leads in Salesforce."</em> The AI processes the natural language, recognizes it needs tools it doesn't possess, and drafts a query format.</p>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="step-card glass-panel" data-step="2">
+                            <div class="step-num">02</div>
+                            <h3>Connect Through MCP</h3>
+                            <p class="step-lead">Securely reaching the MCP Client.</p>
+                            <p>The AI model communicates with the host application (like Claude Desktop) via the Model Context Protocol, requesting tool details or data sources.</p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="step-card glass-panel" data-step="3">
+                            <div class="step-num">03</div>
+                            <h3>Execute Action</h3>
+                            <p class="step-lead">Real work happens in the real world.</p>
+                            <p>The MCP Client routes the request to the Salesforce MCP Server. The server executes secure API calls or queries database tables directly.</p>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="step-card glass-panel" data-step="4">
+                            <div class="step-num">04</div>
+                            <h3>Return Results</h3>
+                            <p class="step-lead">Contextualized answer returned.</p>
+                            <p>Salesforce replies with raw data. The MCP Server packages it, passes it back to the AI. The AI formats this into a beautiful, fresh answer: <em>"Here are your active leads..."</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: MCP IN REAL LIFE -->
+        <section id="real-life" class="real-life-section">
+            <div class="glow-sphere sphere-4"></div>
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag success-tag">Real World Impact</span>
+                    <h2 class="section-title">Where MCP is Used Today</h2>
+                    <p class="section-desc">From emails to enterprise CRMs, MCP standardizes how AI performs work everywhere.</p>
+                </div>
+
+                <div class="real-life-grid">
+                    <!-- Card 1 -->
+                    <div class="real-life-card glass-panel" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="card-icon">🤖</div>
+                        <h3>Salesforce Agentforce</h3>
+                        <p>AI updates lead categories, modifies pipeline logs, and registers client responses automatically in real time.</p>
+                        <span class="card-link">Explore Integration →</span>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="real-life-card glass-panel" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="card-icon">📧</div>
+                        <h3>Gmail Assistant</h3>
+                        <p>Draft drafts, categorizes newsletters, searches invoices, and coordinates automated responses without manual copying.</p>
+                        <span class="card-link">Explore Integration →</span>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="real-life-card glass-panel" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="card-icon">📅</div>
+                        <h3>Smart Calendar</h3>
+                        <p>Instantly coordinate meetings, check colleague availability charts, and reschedule conflicts based on complex conditions.</p>
+                        <span class="card-link">Explore Integration →</span>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="real-life-card glass-panel" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="card-icon">🛒</div>
+                        <h3>Ecommerce Checkout</h3>
+                        <p>AI verifies inventory status, processes user refunds, tracks packages, and answers detail inquiries directly.</p>
+                        <span class="card-link">Explore Integration →</span>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="real-life-card glass-panel" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="card-icon">💬</div>
+                        <h3>Customer Support CRM</h3>
+                        <p>Accesses customer telemetry and support history instantly to solve ticket problems without human manual lookups.</p>
+                        <span class="card-link">Explore Integration →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: MCP EXPLAINED LIKE A 10-YEAR-OLD -->
+        <section id="kid-explain" class="kid-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag simple-tag">For Everyone</span>
+                    <h2 class="section-title">Explained Like I'm 10</h2>
+                    <p class="section-desc">Let's strip away the technical jargon. Here is how MCP works visually.</p>
+                </div>
+
+                <div class="kid-story-container glass-panel">
+                    <div class="story-layout">
+                        <div class="story-illustration">
+                            <!-- Locked room and unlocking key interactive SVG -->
+                            <div class="unlock-viewport">
+                                <svg width="100%" height="220" viewBox="0 0 300 220" id="kid-svg">
+                                    <!-- A dark locked door representing the isolated room -->
+                                    <rect id="door-bg" x="80" y="30" width="140" height="170" rx="10" fill="#1b172a" stroke="#ef4444" stroke-width="2"/>
+                                    <!-- Keyhole -->
+                                    <circle id="keyhole-top" cx="150" cy="110" r="8" fill="#ef4444"/>
+                                    <polygon id="keyhole-bottom" points="144,115 156,115 158,135 142,135" fill="#ef4444"/>
+                                    <!-- Locked text overlay -->
+                                    <text id="lock-label" x="150" y="75" font-size="12" fill="#ef4444" text-anchor="middle" font-family="monospace">LOCKED ROOM</text>
+                                    
+                                    <!-- Robot inside (visible through wireframe) -->
+                                    <g id="kid-robot" transform="translate(125, 140)" opacity="0.3">
+                                        <rect width="50" height="40" rx="5" fill="#9d4edd" opacity="0.8"/>
+                                        <circle cx="15" cy="15" r="4" fill="#ffffff"/>
+                                        <circle cx="35" cy="15" r="4" fill="#ffffff"/>
+                                        <path d="M15 28 H35" stroke="#ffffff" stroke-width="2"/>
+                                    </g>
+
+                                    <!-- Floating key representing MCP -->
+                                    <g id="mcp-key" transform="translate(30, 90)">
+                                        <circle cx="20" cy="20" r="12" fill="none" stroke="#00f5d4" stroke-width="3" class="key-head"/>
+                                        <line x1="32" y1="20" x2="65" y2="20" stroke="#00f5d4" stroke-width="4" class="key-shaft"/>
+                                        <line x1="53" y1="20" x2="53" y2="30" stroke="#00f5d4" stroke-width="3"/>
+                                        <line x1="62" y1="20" x2="62" y2="30" stroke="#00f5d4" stroke-width="3"/>
+                                        <text x="35" y="10" font-size="10" fill="#00f5d4" font-weight="bold">MCP KEY</text>
+                                    </g>
+                                    
+                                    <!-- Glowing connectors that appear when unlocked -->
+                                    <g id="unlocked-connections" opacity="0">
+                                        <line x1="150" y1="30" x2="50" y2="30" stroke="#00f5d4" stroke-width="2" stroke-dasharray="4 4"/>
+                                        <line x1="150" y1="30" x2="250" y2="30" stroke="#00f5d4" stroke-width="2" stroke-dasharray="4 4"/>
+                                        <circle cx="50" cy="30" r="6" fill="#00f5d4"/>
+                                        <circle cx="250" cy="30" r="6" fill="#00f5d4"/>
+                                        <text x="50" y="18" font-size="9" fill="#00f5d4" text-anchor="middle">Gmail</text>
+                                        <text x="250" y="18" font-size="9" fill="#00f5d4" text-anchor="middle">Database</text>
+                                    </g>
+                                </svg>
+                                <button id="unlock-btn" class="btn btn-secondary">🔑 Click to Unlock AI</button>
+                            </div>
+                        </div>
+                        <div class="story-text">
+                            <h3>The Locked Room Analogy</h3>
+                            <p class="story-paragraph">Imagine AI is a <strong>super smart person trapped inside a soundproof room</strong>. They can think incredibly fast, write novels, and solve math, but they have no windows and no doors.</p>
+                            <p class="story-paragraph">If you ask them: <em>"What's the weather outside?"</em> or <em>"Send a letter to my friend"</em>, they can't do it because they are cut off from the world.</p>
+                            <p class="story-paragraph"><strong>MCP is the key that unlocks the door.</strong> It creates a secure window through which they can ask for tools and interact with external systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: WHY MCP MATTERS -->
+        <section id="why-matters" class="why-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag accent-tag">The Revolution</span>
+                    <h2 class="section-title">Why MCP Matters</h2>
+                    <p class="section-desc">MCP turns AI from a passive "answering engine" into an active, helpful partner.</p>
+                </div>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card glass-panel">
+                        <div class="benefit-icon">⚡</div>
+                        <h3>Real-time Data</h3>
+                        <p>Instead of relying on stale training datasets from months ago, AI agents can read live documents and systems on demand.</p>
+                    </div>
+                    <div class="benefit-card glass-panel">
+                        <div class="benefit-icon">🔒</div>
+                        <h3>Secure Access</h3>
+                        <p>MCP acts as a permission gate. You decide exactly which files and databases the model is allowed to read or modify.</p>
+                    </div>
+                    <div class="benefit-card glass-panel">
+                        <div class="benefit-icon">🧠</div>
+                        <h3>Smarter AI</h3>
+                        <p>By feeding precise data context rather than bloated documents, LLMs make fewer mistakes and generate better code/plans.</p>
+                    </div>
+                    <div class="benefit-card glass-panel">
+                        <div class="benefit-icon">🔄</div>
+                        <h3>Universal Workflows</h3>
+                        <p>Write an MCP server once, and it works with Claude, GPT, or custom open-source agents instantly. No rebuilds required.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: LEARN MCP (TIMELINE ROADMAP) -->
+        <section id="roadmap" class="roadmap-section">
+            <div class="glow-sphere sphere-5"></div>
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag timeline-tag">Your Path</span>
+                    <h2 class="section-title">Start Learning MCP</h2>
+                    <p class="section-desc">Follow this beginner-friendly roadmap to transition from a conceptual understanding to building.</p>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-progress-bg">
+                        <div class="timeline-progress-bar"></div>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-bullet">1</div>
+                        <div class="timeline-content glass-panel">
+                            <h4>Step 1: Understand APIs</h4>
+                            <p>Learn how applications share data using REST and JSON. This is the foundation of digital system queries.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-bullet">2</div>
+                        <div class="timeline-content glass-panel">
+                            <h4>Step 2: Learn AI Agents</h4>
+                            <p>Understand how Large Language Models decide to use "tools" (function calling) based on natural prompts.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-bullet">3</div>
+                        <div class="timeline-content glass-panel">
+                            <h4>Step 3: Discover MCP Basics</h4>
+                            <p>Explore the architecture: Clients (e.g. desktop apps), Servers (data pipes), and Host Prompts. Learn the spec.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-bullet">4</div>
+                        <div class="timeline-content glass-panel">
+                            <h4>Step 4: Connect Real Systems</h4>
+                            <p>Install ready-made MCP servers to connect your AI with Google Sheets, local folders, or SQLite tables.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-bullet">5</div>
+                        <div class="timeline-content glass-panel">
+                            <h4>Step 5: Build AI Workflows</h4>
+                            <p>Develop custom MCP servers in Python/TypeScript to hook up your own proprietary database or unique APIs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-cta-container">
+                    <a href="https://modelcontextprotocol.io" target="_blank" class="btn btn-secondary">
+                        🚀 Start Learning MCP
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: FINAL IMPACT SECTION -->
+        <section id="conclusion" class="conclusion-section">
+            <div class="container text-center">
+                <h2 class="conclusion-hero-text">"AI becomes powerful when it understands the world."</h2>
+                <h3 class="conclusion-sub-text">MCP makes that possible.</h3>
+                
+                <div class="share-box glass-panel">
+                    <h4>Help others understand MCP</h4>
+                    <p>Spread the knowledge with your developer network and AI enthusiasts.</p>
+                    <button id="linkedin-share-btn" class="btn btn-primary share-btn">
+                        <svg class="linkedin-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                        Share on LinkedIn
+                    </button>
+                    <!-- Share Feedback Toast -->
+                    <div id="share-toast" class="toast-hidden">🔗 Link copied to clipboard! Share it!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 10: CREATED BY (PERSONAL BRANDING) -->
+        <section id="creator" class="creator-section">
+            <div class="glow-sphere sphere-6"></div>
+            <div class="container text-center">
+                <div class="creator-badge">
+                    <span class="badge">Created by</span>
+                </div>
+                <h2 class="creator-heading">“Created with curiosity, built for learning.”</h2>
+                <p class="creator-subheading">Designed & Created by <span class="creator-name">Saleem Shaikh</span></p>
+                <p class="creator-desc">Helping people understand AI, Salesforce, MCP, and the future of intelligent systems.</p>
+                
+                <div class="profile-card glass-panel" data-tilt>
+                    <div class="profile-card-glow"></div>
+                    <div class="profile-avatar">👤</div>
+                    <h3 class="profile-name">Saleem Shaikh</h3>
+                    <p class="profile-title">🚀 Salesforce | Copado | AI | Agentforce</p>
+                    <div class="profile-actions">
+                        <a href="https://www.linkedin.com/in/thesaleemshaikh/" target="_blank" class="btn btn-primary linkedin-connect-btn">
+                            <svg class="linkedin-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                            Connect on LinkedIn
+                        </a>
+                    </div>
+                </div>
+                
+                <p class="creator-closing">“If this helped you understand MCP, share it with someone curious about AI.”</p>
+            </div>
+            
+            <footer class="footer">
+                <div class="container footer-container">
+                    <p>© 2026 Model Context Protocol Educational Guide. Made with Antigravity for Saleem Shaikh.</p>
+                </div>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- Script Imports -->
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- GSAP ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <!-- Local app logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
